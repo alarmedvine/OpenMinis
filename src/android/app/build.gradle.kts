@@ -46,11 +46,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.openminis.app"
+        applicationId = (findProperty("minis.applicationId") as String?)?.trim()?.takeIf { it.isNotEmpty() }
+            ?: "com.openminis.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 48
-        versionName = "1.16-beta.10"
+        versionCode = (findProperty("minis.versionCode") as String?)?.toIntOrNull() ?: 48
+        versionName = (findProperty("minis.versionName") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: "1.16-beta.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -77,7 +78,11 @@ android {
         // prerelease flag and cut a tag at its first '-') see them as version
         // 0 and never offer them. UPDATE_CHANNEL is the channel a fresh
         // install starts on; the user can switch to beta in About.
-        buildConfigField("String", "RELEASE_REPO", "\"OpenMinis/OpenMinis\"")
+        buildConfigField(
+            "String",
+            "RELEASE_REPO",
+            "\"${((findProperty("minis.releaseRepo") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: "OpenMinis/OpenMinis").replace("\"", "\\\"")}\""
+        )
         buildConfigField("String", "UPDATE_CHANNEL", "\"stable\"")
 
         // [FEAT-261115-06] Usage statistics; empty unless the build injects them.
