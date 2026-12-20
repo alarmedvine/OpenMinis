@@ -140,6 +140,7 @@ jobs:
           "$APKSIGNER" verify --verbose --print-certs "$APK" > artifacts/apksigner-verify.txt
           grep -Fq 'Verified using v2 scheme (APK Signature Scheme v2): true' artifacts/apksigner-verify.txt
           grep -Fq 'Number of signers: 1' artifacts/apksigner-verify.txt
+          grep -Fq 'Signer #1 certificate SHA-256 digest: b5f786cc208907b9f4d876a0f050ce1339eb70067a7ab6f0903d049e5be2ee7c' artifacts/apksigner-verify.txt
           unzip -l "$APK" > artifacts/apk-contents.txt
           for entry in \
             'lib/arm64-v8a/libproot.so' \
